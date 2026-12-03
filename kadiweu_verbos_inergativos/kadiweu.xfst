@@ -1,0 +1,154 @@
+! Conjugação de verbos inergativos do kadiwéu
+! Nevins e Sandalo (2010), exemplo (1) e seção 2.1
+
+! ==========================================
+! 1. Fonologia
+! ==========================================
+
+! Classes de segmentos
+define V [a|e|i|o|u];
+define C [b|d|g|G|j|k|l|m|n|p|q|r|s|t|w|y];
+define S [n|m|l|r|w|y];
+
+! (1a) Apagamento vocálico
+define VDel V -> 0 || _ %+ V;
+
+! (1c) Epêntese de i
+define Epen [..] -> i || C %+ _ C;
+
+! (1b) Apagamento de soantes em coda
+define SDelFinal S -> 0 || _ .#.;
+define SDelPre S -> 0 || _ [C | %+ C];
+define SDel SDelPre .o. SDelFinal;
+
+! Remoção das fronteiras de morfemas
+define BDel %+ -> 0;
+
+! Composição das regras fonológicas
+define Phon VDel .o. Epen .o. SDel .o. BDel;
+
+
+! ==========================================
+! 2. Morfotática
+! ==========================================
+
+define Stem [{aloqon}|{gaan}];
+
+define Morph Stem %+V [
+    %+1 [%+SG|%+PL]
+  | %+2
+  | %+3 [%+SG|%+PL]
+];
+
+
+! ==========================================
+! 3. Realização mórfica
+! ==========================================
+
+! Alomorfia lexical da terceira pessoa do singular
+define Stem3 [
+    [0 .x. w %+] {aloqon}
+  | [0 .x. y %+] {gaan}
+];
+
+define Real [
+
+    ! Primeira pessoa do singular: j-
+    [0 .x. j %+] Stem %+V:0 %+1:0 %+SG:0
+
+    ! Primeira pessoa do plural: j- ... -aGa
+  | [0 .x. j %+] Stem %+V:0 %+1:0
+    [%+PL .x. %+ {aGa}]
+
+    ! Segunda pessoa: a- ... -i
+  | [0 .x. a %+] Stem %+V:0 %+2:0
+    [0 .x. %+ i]
+
+    ! Terceira pessoa do singular: w-/y-
+  | Stem3 %+V:0 %+3:0 %+SG:0
+
+    ! Terceira pessoa do plural: n- ... -aGa
+  | [0 .x. n %+] Stem %+V:0 %+3:0
+    [%+PL .x. %+ {aGa}]
+
+];
+
+! Transdutor final
+define Grammar Morph .o. Real .o. Phon;
+
+
+! ==========================================
+! Exportação dos transdutores
+! ==========================================
+
+regex VDel;
+save stack vdel.fst
+clear stack
+
+regex Epen;
+save stack epen.fst
+clear stack
+
+regex SDel;
+save stack sdel.fst
+clear stack
+
+regex Phon;
+save stack phon.fst
+clear stack
+
+regex Morph;
+save stack morph.fst
+clear stack
+
+regex Real;
+save stack real.fst
+clear stack
+
+regex Grammar;
+save stack grammar.fst
+clear stack
+
+
+! ==========================================
+! 4. Verificação de todas e somente as formas
+! ==========================================
+
+! Conjunto esperado de formas de superfície
+define GoldL [
+    {jaloqo}
+  | {aloqoni}
+  | {jaloqonaGa}
+  | {waloqo}
+  | {naloqonaGa}
+  | {jigaa}
+  | {agaani}
+  | {jigaanaGa}
+  | {yigaa}
+  | {nigaanaGa}
+];
+
+! Equivalência entre as formas geradas e esperadas
+regex Grammar.l;
+regex GoldL;
+test equivalent
+clear stack
+
+! Equivalência entre as análises geradas e esperadas
+regex Grammar.u;
+regex Morph;
+test equivalent
+clear stack
+
+
+! ==========================================
+! Demonstração
+! ==========================================
+
+regex Grammar;
+
+print upper-words
+print lower-words
+
+down aloqon+V+1+PL
+up jaloqo

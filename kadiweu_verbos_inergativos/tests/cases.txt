@@ -1,0 +1,89 @@
+# 1a. Apagamento vocálico
+vdel.fst down a+aloqon +aloqon
+vdel.fst down a+aloqon+i +aloqon+i
+vdel.fst down a+gaan a+gaan
+vdel.fst down gaan+aGa gaan+aGa
+vdel.fst down aloqon aloqon
+vdel.fst down gaan gaan
+vdel.fst down aa aa
+
+# 1c. Epêntese
+epen.fst down j+gaan j+igaan
+epen.fst down y+gaan y+igaan
+epen.fst down n+gaan n+igaan
+epen.fst down j+aloqon j+aloqon
+epen.fst down a+gaan a+gaan
+epen.fst down jgaan jgaan
+epen.fst down gaan+i gaan+i
+
+# 1b. Apagamento de soantes
+sdel.fst down aloqon aloqo
+sdel.fst down gaan gaa
+sdel.fst down anta ata
+sdel.fst down an+ta a+ta
+sdel.fst down aloqonaGa aloqonaGa
+sdel.fst down gaan+i gaan+i
+sdel.fst down aloqoq aloqoq
+sdel.fst down aj aj
+
+# Composição fonológica
+phon.fst down j+aloqon jaloqo
+phon.fst down a+aloqon+i aloqoni
+phon.fst down j+gaan jigaa
+phon.fst down j+gaan+aGa jigaanaGa
+phon.fst down n+aloqon+aGa naloqonaGa
+
+# Morfotática
+morph.fst down aloqon+V+1+SG aloqon+V+1+SG
+morph.fst down gaan+V+2 gaan+V+2
+morph.fst down gaan+V+3+PL gaan+V+3+PL
+morph.fst down gaan+V+2+SG +?
+morph.fst down aloqon+V+3 +?
+
+# Realização mórfica
+real.fst down aloqon+V+1+SG j+aloqon
+real.fst down aloqon+V+2 a+aloqon+i
+real.fst down aloqon+V+1+PL j+aloqon+aGa
+real.fst down aloqon+V+3+SG w+aloqon
+real.fst down gaan+V+3+SG y+gaan
+real.fst down gaan+V+3+PL n+gaan+aGa
+
+# Geração das dez formas gramaticais
+grammar.fst down aloqon+V+1+SG jaloqo
+grammar.fst down aloqon+V+2 aloqoni
+grammar.fst down aloqon+V+1+PL jaloqonaGa
+grammar.fst down aloqon+V+3+SG waloqo
+grammar.fst down aloqon+V+3+PL naloqonaGa
+grammar.fst down gaan+V+1+SG jigaa
+grammar.fst down gaan+V+2 agaani
+grammar.fst down gaan+V+1+PL jigaanaGa
+grammar.fst down gaan+V+3+SG yigaa
+grammar.fst down gaan+V+3+PL nigaanaGa
+
+# Análise das dez formas gramaticais
+grammar.fst up jaloqo aloqon+V+1+SG
+grammar.fst up aloqoni aloqon+V+2
+grammar.fst up jaloqonaGa aloqon+V+1+PL
+grammar.fst up waloqo aloqon+V+3+SG
+grammar.fst up naloqonaGa aloqon+V+3+PL
+grammar.fst up jigaa gaan+V+1+SG
+grammar.fst up agaani gaan+V+2
+grammar.fst up jigaanaGa gaan+V+1+PL
+grammar.fst up yigaa gaan+V+3+SG
+grammar.fst up nigaanaGa gaan+V+3+PL
+
+# Testes negativos: formas não licenciadas
+grammar.fst up jaloqon +?
+grammar.fst up aloqo +?
+grammar.fst up wigaa +?
+grammar.fst up yaloqo +?
+grammar.fst up jigaan +?
+grammar.fst up aaloqoni +?
+grammar.fst up jgaa +?
+
+# Testes negativos: análises não licenciadas
+grammar.fst down aloqon+V+2+SG +?
+grammar.fst down gaan+V+2+PL +?
+grammar.fst down gaan+V+1 +?
+grammar.fst down aloqon+V+3 +?
+grammar.fst down ikil+V+1+SG +?
