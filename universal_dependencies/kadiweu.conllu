@@ -1,0 +1,45 @@
+# sent_id = kadiweu-1a
+# text = Goti yemaa Ecode
+1	Goti	_	PROPN	_	_	2	nsubj	_	_
+2	yemaa	_	VERB	_	_	0	root	_	_
+3	Ecode	_	PROPN	_	_	2	obj	_	_
+
+# sent_id = kadiweu-1b
+# text = Goti akaami Gademaani
+1	Goti	_	PROPN	_	_	3	nsubj	_	_
+2	akaami	_	PRON	_	_	3	obj	_	_
+3	Gademaani	_	VERB	_	_	0	root	_	_
+
+# sent_id = kadiweu-1c
+# text = ee akaami Gademaani
+1	ee	_	PRON	_	_	3	nsubj	_	_
+2	akaami	_	PRON	_	_	3	obj	_	_
+3	Gademaani	_	VERB	_	_	0	root	_	_
+
+# sent_id = kadiweu-1d
+# text = akaami ee ademaani
+1	akaami	_	PRON	_	_	3	nsubj	_	_
+2	ee	_	PRON	_	_	3	obj	_	_
+3	ademaani	_	VERB	_	_	0	root	_	_
+
+# sent_id = kadiweu-13a
+# text = icoa Goneleegiwadi jonaGa dinode me igotibece iwiiGa
+1	icoa	_	DET	_	Gender=Masc|Number=Plur	2	det	_	_
+2	Goneleegiwadi	_	NOUN	_	Number=Plur	5	nsubj	_	_
+3-4	jonaGa	_	_	_	_	_	_	_	_
+3	one	_	ADV	_	_	5	advmod	_	_
+4	jaG	_	AUX	_	Aspect=Perf	5	aux	_	_
+5	dinode	_	VERB	_	Voice=Inv	0	root	_	_
+6	me	_	SCONJ	_	_	8	mark	_	_
+7	igotibece	_	AUX	_	Number[erg]=Plur|Person[erg]=3	8	aux	_	_
+8	iwiiGa	_	VERB	_	Person[erg]=3	5	ccomp	_	_
+
+# sent_id = kadiweu-13b
+# text = ayema ica me diote
+1-2	ayema	_	_	_	_	_	_	_	_
+1	aG	_	PART	_	Polarity=Neg	2	advmod	_	_
+2	yema	_	VERB	_	Person[erg]=3	0	root	_	_
+3	ica	_	PRON	_	Gender=Masc	2	nsubj	_	_
+4	me	_	SCONJ	_	_	5	mark	_	_
+5	diote	_	VERB	_	Voice=Inv	2	xcomp	_	_
+
